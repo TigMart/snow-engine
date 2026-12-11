@@ -26,3 +26,25 @@ Place the canvas over your content with CSS, for example with `position: absolut
 In React, call `mountSnow` from an effect after the canvas and targets mount, and return `snow.destroy` as the cleanup. The lower-level `SnowEngine` class is exported for apps that manage their own canvas geometry or input events.
 
 MIT. See the included LICENSE.
+
+## React winter overlay
+
+Import the React overlay and its stylesheet. Add `data-snow-target` to any element that should collect snow, or pass your own selector as `targets`.
+
+```tsx
+import { WinterOverlay } from '@tigmart/snow-engine/react'
+import '@tigmart/snow-engine/react.css'
+
+export function App() {
+  return (
+    <>
+      <article data-snow-target>Snow collects on this card</article>
+      <WinterOverlay initialSnow={5} />
+    </>
+  )
+}
+```
+
+The toolbar starts collapsed. It can toggle snowfall, select shovel or wind, and reset the scene. Sweeping directly over a pile uses the 3D hand cursor. Use `defaultEnabled` to start with snow off, `dark` for a dark scene, and `labels` to localize the toolbar.
+
+The same React entry exports `WinterCanvas`, `WinterCursor`, and `WinterToolbar` for custom layouts. The stylesheet is shared by those components.

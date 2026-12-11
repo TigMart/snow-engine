@@ -26,18 +26,6 @@
   line-height: 1.5;
 }
 
-.controls { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.controls button {
-  cursor: pointer;
-  padding: 0.65rem 0.9rem;
-  border: 1px solid #31435d;
-  border-radius: 0.65rem;
-  background: #182437;
-  color: inherit;
-}
-.controls button:hover { background: #223651; }
-.controls button:focus-visible { outline: 2px solid #8acfff; outline-offset: 3px; }
-
 .scene {
   position: relative;
   isolation: isolate;
@@ -51,15 +39,7 @@
   background: radial-gradient(ellipse at 65% -10%, #29435f, #111b2d 61%, #0c1626);
 }
 
-.scene canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.scene[data-brushing] { cursor: url('./assets/winter-push-hand.png') 7 7, grab; }
+.scene .demo-winter { position: absolute; }
 
 .ledges {
   display: grid;

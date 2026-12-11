@@ -1,0 +1,85 @@
+.snow-engine-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--snow-engine-z-index, 40);
+  pointer-events: none;
+}
+
+.snow-engine-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.snow-engine-toolbar,
+.snow-engine-tools {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.snow-engine-tools[hidden] { display: none; }
+
+.snow-engine-toolbar {
+  position: absolute;
+  inset-inline-start: 50%;
+  bottom: 1rem;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 1.25rem);
+  box-sizing: border-box;
+  padding: 0.3rem;
+  border: 1px solid var(--snow-engine-border, #b4c4d5);
+  border-radius: 0.9rem;
+  background: var(--snow-engine-surface, #f5f9fd);
+  color: var(--snow-engine-text, #182b42);
+  font: 600 0.875rem/1.3 system-ui, sans-serif;
+  pointer-events: auto;
+}
+
+.snow-engine-overlay[data-dark] {
+  --snow-engine-border: #50667e;
+  --snow-engine-surface: #182a3d;
+  --snow-engine-text: #eaf4ff;
+  --snow-engine-active: #334c68;
+}
+
+.snow-engine-toolbar button {
+  min-height: 2.15rem;
+  padding: 0.4rem 0.65rem;
+  border: 0;
+  border-radius: 0.65rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.snow-engine-toolbar button:hover:not(:disabled),
+.snow-engine-toolbar button[aria-pressed="true"] {
+  background: var(--snow-engine-active, #dce9f6);
+}
+
+.snow-engine-toolbar button:focus-visible {
+  outline: 2px solid #589ce5;
+  outline-offset: 1px;
+}
+
+.snow-engine-toolbar button:disabled { opacity: 0.55; cursor: default; }
+
+[data-snow-engine-cursor="brush"],
+[data-snow-engine-cursor="brush"] * {
+  cursor: url('./assets/winter-push-hand.png') 7 7, grab !important;
+}
+
+[data-snow-engine-cursor="shovel"] :not([data-snow-engine-ui], [data-snow-engine-ui] *) {
+  cursor: crosshair;
+}
+
+[data-snow-engine-cursor="wind"] :not([data-snow-engine-ui], [data-snow-engine-ui] *) {
+  cursor: move;
+}

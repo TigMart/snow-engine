@@ -1,20 +1,29 @@
 {
   "name": "@tigmart/snow-engine",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Interactive browser snowfall with accumulation and hover brushing.",
   "license": "MIT",
   "type": "module",
   "files": [
-    "dist"
+    "dist",
+    "react.css",
+    "assets"
   ],
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
-    }
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js"
+    },
+    "./react.css": "./react.css"
   },
-  "sideEffects": false,
+  "sideEffects": [
+    "**/*.css"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "prepack": "npm run build"
@@ -25,6 +34,15 @@
     "directory": "packages/snow-engine"
   },
   "devDependencies": {
-    "typescript": "~7.0.2"
+    "typescript": "~7.0.2",
+    "@types/react": "^19.3.0"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
   }
 }
