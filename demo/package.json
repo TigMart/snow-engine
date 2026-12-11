@@ -10,7 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@tigmart/snow-engine": "0.2.0",
+    "@tigmart/snow-engine": "0.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

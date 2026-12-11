@@ -24,7 +24,7 @@ function App() {
             <h2>Lower ledge</h2>
           </article>
         </div>
-        <WinterOverlay className="demo-winter" density={0.75} initialSnow={7} dark />
+        <WinterOverlay className="demo-winter" density={0.75} initialSnow={7} dark icons={{ snow: <span>❄</span>, tools: <span>⌃</span> }} />
       </section>
     </main>
   )

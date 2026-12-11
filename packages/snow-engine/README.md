@@ -48,3 +48,17 @@ export function App() {
 The toolbar starts collapsed. It can toggle snowfall, select shovel or wind, and reset the scene. Sweeping directly over a pile uses the 3D hand cursor. Use `defaultEnabled` to start with snow off, `dark` for a dark scene, and `labels` to localize the toolbar.
 
 The same React entry exports `WinterCanvas`, `WinterCursor`, and `WinterToolbar` for custom layouts. The stylesheet is shared by those components.
+
+### Custom toolbar icons
+
+Pass your own React nodes via the optional icons prop. The supported keys are
+snow, tools, shovel, wind, and reset. Omitted or null icons use the translated
+button text. The labels prop still provides accessible names for icon buttons.
+
+~~~tsx
+<WinterOverlay
+  icons={{ snow: <SnowflakeIcon />, tools: <ChevronIcon />, reset: <ResetIcon /> }}
+/>
+~~~
+
+The same icons prop is available on WinterToolbar when using it on its own.

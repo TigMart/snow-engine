@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useId, useRef, useState } from 'react'
+import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import { mountSnow, type SnowOptions } from './mount-snow.js'
 
 export type WinterTool = 'snow' | 'shovel' | 'wind'
@@ -150,36 +150,44 @@ const defaultLabels = {
 
 export type WinterLabels = typeof defaultLabels
 
+type ToolbarAction = 'snow' | 'tools' | 'shovel' | 'wind' | 'reset'
+export type WinterToolbarIcons = Partial<Record<ToolbarAction, ReactNode>>
+
 export type WinterToolbarProps = {
   enabled: boolean
   tool: WinterTool
   labels?: Partial<WinterLabels>
+  icons?: WinterToolbarIcons
   onToggleEnabled: () => void
   onToolChange: (tool: WinterTool) => void
   onReset: () => void
 }
 
-export function WinterToolbar({ enabled, tool, labels, onToggleEnabled, onToolChange, onReset }: WinterToolbarProps) {
+export function WinterToolbar({ enabled, tool, labels, icons, onToggleEnabled, onToolChange, onReset }: WinterToolbarProps) {
   const [expanded, setExpanded] = useState(false)
   const panelId = useId()
   const text = { ...defaultLabels, ...labels }
+  const content = (action: ToolbarAction) => {
+    const icon = icons?.[action]
+    return icon == null ? text[action] : <span className="snow-engine-toolbar-icon" aria-hidden="true">{icon}</span>
+  }
 
   return (
     <div className="snow-engine-toolbar" data-snow-engine-ui="" role="group" aria-label={text.toolbar}>
       <button type="button" aria-pressed={enabled} aria-label={enabled ? text.snowOff : text.snowOn} onClick={onToggleEnabled}>
-        {text.snow}
+        {content('snow')}
       </button>
       <button type="button" aria-expanded={expanded} aria-controls={panelId} aria-label={text.toggleTools} onClick={() => setExpanded((open) => !open)}>
-        {text.tools}
+        {content('tools')}
       </button>
       <div className="snow-engine-tools" id={panelId} hidden={!expanded}>
-        <button type="button" disabled={!enabled} aria-pressed={tool === 'shovel'} onClick={() => onToolChange(tool === 'shovel' ? 'snow' : 'shovel')}>
-          {text.shovel}
+        <button type="button" disabled={!enabled} aria-pressed={tool === 'shovel'} aria-label={text.shovel} onClick={() => onToolChange(tool === 'shovel' ? 'snow' : 'shovel')}>
+          {content('shovel')}
         </button>
-        <button type="button" disabled={!enabled} aria-pressed={tool === 'wind'} onClick={() => onToolChange(tool === 'wind' ? 'snow' : 'wind')}>
-          {text.wind}
+        <button type="button" disabled={!enabled} aria-pressed={tool === 'wind'} aria-label={text.wind} onClick={() => onToolChange(tool === 'wind' ? 'snow' : 'wind')}>
+          {content('wind')}
         </button>
-        <button type="button" disabled={!enabled} onClick={onReset}>{text.reset}</button>
+        <button type="button" disabled={!enabled} aria-label={text.reset} onClick={onReset}>{content('reset')}</button>
       </div>
     </div>
   )
@@ -188,10 +196,11 @@ export function WinterToolbar({ enabled, tool, labels, onToggleEnabled, onToolCh
 export type WinterOverlayProps = CanvasOptions & {
   defaultEnabled?: boolean
   labels?: Partial<WinterLabels>
+  icons?: WinterToolbarIcons
   className?: string
 }
 
-export function WinterOverlay({ defaultEnabled = true, labels, className, ...options }: WinterOverlayProps) {
+export function WinterOverlay({ defaultEnabled = true, labels, icons, className, ...options }: WinterOverlayProps) {
   const [enabled, setEnabled] = useState(defaultEnabled)
   const [tool, setTool] = useState<WinterTool>('snow')
   const [brushing, setBrushing] = useState(false)
@@ -205,6 +214,7 @@ export function WinterOverlay({ defaultEnabled = true, labels, className, ...opt
         enabled={enabled}
         tool={tool}
         labels={labels}
+        icons={icons}
         onToggleEnabled={() => setEnabled((value) => !value)}
         onToolChange={setTool}
         onReset={() => setResetKey((key) => key + 1)}

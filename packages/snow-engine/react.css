@@ -59,6 +59,13 @@
   cursor: pointer;
 }
 
+.snow-engine-toolbar-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+}
+
 .snow-engine-toolbar button:hover:not(:disabled),
 .snow-engine-toolbar button[aria-pressed="true"] {
   background: var(--snow-engine-active, #dce9f6);
